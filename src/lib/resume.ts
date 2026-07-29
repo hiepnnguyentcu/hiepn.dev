@@ -210,6 +210,10 @@ export const experience: Experience[] = [
   },
 ];
 
+export type ProjectArtifact =
+  | { type: "image"; src: string; alt: string; caption?: string }
+  | { type: "link"; href: string; title?: string; description?: string };
+
 export type Project = {
   name: string;
   tagline: string;
@@ -217,6 +221,7 @@ export type Project = {
   tags: string[];
   link?: { label: string; href: string };
   bullets: string[];
+  artifacts?: ProjectArtifact[];
 };
 
 export const projects: Project[] = [
@@ -230,6 +235,20 @@ export const projects: Project[] = [
       "Built a real-time speaker identification pipeline for Meta Ray-Ban audio streams using Resemblyzer voice embeddings over a buffered WebSocket connection, dynamically mapping anonymous transcription labels to named contacts",
       "Designed a conversational knowledge graph using Apache AGE (PostgreSQL), utilizing LLMs for Subject-Predicate-Object (SPO) triple extraction to surface context-aware contact briefings via graph traversal",
     ],
+    artifacts: [
+      {
+        type: "image",
+        src: "/projects/jarvis/architecture.png",
+        alt: "Jarvis system architecture diagram",
+        caption: "System architecture — glasses, iOS app, and backend processing pipeline",
+      },
+      {
+        type: "image",
+        src: "/projects/jarvis/knowledge-graph.gif",
+        alt: "Jarvis iOS app demo showing a contact knowledge graph and AI recap",
+        caption: "iOS app — contact knowledge graph and AI-generated recap",
+      },
+    ],
   },
   {
     name: "MiniAttention",
@@ -241,6 +260,15 @@ export const projects: Project[] = [
       "Implemented a tiled CUDA forward attention kernel featuring online softmax and shared-memory blocking, shifting arithmetic intensity from 7.5 to 131 FLOPs/byte to successfully transition the workload from memory-bound to compute-bound",
       "Validated numerical correctness against PyTorch scaled_dot_product_attention across causal and non-causal paths within FP32 precision limits (zero absolute error); verified 99.8% of GPU time spent in-kernel via profiling",
     ],
+    artifacts: [
+      {
+        type: "link",
+        href: "https://colab.research.google.com/drive/1DMKuL5LaCnT8jwHVKR8lkxajxvYBinBK?usp=sharing",
+        title: "MiniAttention — Benchmark Notebook",
+        description:
+          "Colab notebook profiling the custom CUDA attention kernel against PyTorch's scaled_dot_product_attention.",
+      },
+    ],
   },
   {
     name: "Bibo.AI",
@@ -251,6 +279,45 @@ export const projects: Project[] = [
     bullets: [
       "Shipped a concurrent asset engine pairing a Go API with Celery/Redis workers to orchestrate parallel text, image, and voice generation",
       "Implemented hybrid search pairing Elasticsearch and vector databases for semantic content recommendations in production",
+    ],
+    artifacts: [
+      {
+        type: "image",
+        src: "/projects/bibo/workers.jpeg",
+        alt: "Bibo.AI worker pipeline diagram showing Redis-queued Go workers for indexing, translation, and audio generation",
+        caption: "Worker pipeline — Redis-queued Go workers for indexing, translation, and audio",
+      },
+      {
+        type: "image",
+        src: "/projects/bibo/audio-worker.jpeg",
+        alt: "Bibo.AI audio generation worker diagram showing Google Cloud Speech API and Cloudinary integration",
+        caption: "Audio worker detail — Google Cloud Speech API, Cloudinary, and MongoDB",
+      },
+    ],
+  },
+  {
+    name: "IPELiNT",
+    tagline: "AI Patent Analytics Platform",
+    date: "Fall 2023 – Spring 2024",
+    tags: ["React.js", "Express.js", "Node.js", "AWS DynamoDB", "AWS S3", "Amazon EKS"],
+    link: { label: "Site", href: "https://ipelint.com/" },
+    bullets: [
+      "Led a 6-developer team to build a full-stack MERN application for automatic document parsing and patent analysis using GPT-4 with custom prompts, with a data pipeline to process 108GB of USPTO public patent application data for LLM training",
+      "Architected microservices for parsing PDFs to JSON, feeding custom prompts into LLM for inference, and generating PDF reports",
+    ],
+    artifacts: [
+      {
+        type: "image",
+        src: "/projects/ipelint/banner.jpeg",
+        alt: "IPELiNT logo — Intelligent IP Analytics Done Efficiently",
+        caption: "IPELiNT — Intelligent IP Analytics Done Efficiently",
+      },
+      {
+        type: "image",
+        src: "/projects/ipelint/poster.png",
+        alt: "IPELiNT research poster detailing system architecture, LLM report workflow, and results",
+        caption: "TCU SciCom research poster — architecture, LLM workflow, and results",
+      },
     ],
   },
 ];
