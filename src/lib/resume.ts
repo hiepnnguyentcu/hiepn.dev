@@ -89,11 +89,14 @@ export type Role = {
   bullets: string[];
 };
 
+export type ExperienceLink = { href: string; label?: string };
+
 export type Experience = {
   org: string;
   orgNote?: string;
   location: string;
   roles: Role[];
+  links?: ExperienceLink[];
 };
 
 export const experience: Experience[] = [
@@ -132,6 +135,11 @@ export const experience: Experience[] = [
           "Scaled B2B billing operations to process $500K+/month in recurring revenue by designing and implementing Stripe-backed subscription infrastructure with complex proration logic",
         ],
       },
+    ],
+    links: [
+      { href: "https://www.tryalma.com/", label: "tryalma.com" },
+      { href: "https://www.crunchbase.com/organization/alma-edbb", label: "Crunchbase" },
+      { href: "https://linkedin.com/company/withalma", label: "LinkedIn" },
     ],
   },
   {
@@ -173,6 +181,12 @@ export const experience: Experience[] = [
         ],
       },
     ],
+    links: [
+      {
+        href: "https://www.cbre.com/services/manage-properties-and-portfolios/facilities-management",
+        label: "Facilities Mgmt",
+      },
+    ],
   },
   {
     org: "FPT Software Ltd.",
@@ -190,6 +204,10 @@ export const experience: Experience[] = [
         ],
       },
     ],
+    links: [
+      { href: "https://hr.fpt.vn/#/account/login?returnUrl=", label: "HRIS Portal" },
+      { href: "https://apps.apple.com/vn/app/foxpro/id1476029968#information", label: "FoxPro App" },
+    ],
   },
   {
     org: "MISA JSC",
@@ -205,6 +223,12 @@ export const experience: Experience[] = [
           "Automated invoice processing, saving 10+ hours per week by building Selenium & Python web crawlers to scrape XML invoice data",
           "Containerized and deployed crawlers as microservices with Docker & Kubernetes, improving scalability and deployment efficiency",
         ],
+      },
+    ],
+    links: [
+      {
+        href: "https://www.misaeshop.vn/en/comprehensive-digital-transformation-solutions-for-household-businesses/?source=banner_web&medium=site_meinvoice.vn&campaign=xemchitiet",
+        label: "MISA eShop",
       },
     ],
   },

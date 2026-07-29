@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Section from "@/components/Section";
+import LinkChip from "@/components/LinkChip";
 import { experience } from "@/lib/resume";
 
 export const metadata: Metadata = {
@@ -24,6 +25,14 @@ export default function ExperiencePage() {
                 </h2>
                 <span className="font-mono text-xs text-muted">{entry.location}</span>
               </div>
+
+              {entry.links && entry.links.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {entry.links.map((link, li) => (
+                    <LinkChip key={li} href={link.href} label={link.label} />
+                  ))}
+                </div>
+              )}
 
               <div className="mt-6 space-y-10">
                 {entry.roles.map((role) => (
