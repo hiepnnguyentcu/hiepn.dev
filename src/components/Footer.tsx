@@ -1,9 +1,16 @@
 import { personal } from "@/lib/resume";
+import IconLink from "@/components/IconLink";
 
-const links = [
-  { label: personal.email, href: `mailto:${personal.email}` },
-  { label: personal.linkedinLabel, href: personal.linkedin },
-  { label: personal.githubLabel, href: personal.github },
+const profileLinks = [
+  { label: "LinkedIn", href: personal.linkedin, icon: "/icons/linkedin.png" },
+  {
+    label: "GitHub",
+    href: personal.github,
+    icon: "/icons/github.svg",
+    iconSize: 20,
+    bgClassName: "bg-[#1b1f23]",
+  },
+  { label: "LeetCode", href: personal.leetcode, icon: "/icons/leetcode.svg" },
 ];
 
 export default function Footer() {
@@ -33,22 +40,29 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-mono text-xs text-muted">
             © {new Date().getFullYear()} {personal.name} · {personal.siteLabel}
           </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                className="transition-colors hover:text-accent-2"
-              >
-                {link.label}
-              </a>
-            ))}
+          <div className="flex items-center gap-4">
+            <a
+              href={`mailto:${personal.email}`}
+              className="font-mono text-xs text-muted transition-colors hover:text-accent-2"
+            >
+              {personal.email}
+            </a>
+            <div className="flex gap-2">
+              {profileLinks.map((link) => (
+                <IconLink
+                  key={link.label}
+                  href={link.href}
+                  label={link.label}
+                  icon={link.icon}
+                  iconSize={link.iconSize}
+                  bgClassName={link.bgClassName}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>

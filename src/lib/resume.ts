@@ -8,6 +8,8 @@ export const personal = {
   linkedinLabel: "linkedin.com/in/hiepnnguyentcu",
   github: "https://github.com/hiepnnguyentcu",
   githubLabel: "github.com/hiepnnguyentcu",
+  leetcode: "https://leetcode.com/u/hiepnnguyen/",
+  leetcodeLabel: "leetcode.com/u/hiepnnguyen",
   site: "https://hiepndev.com",
   siteLabel: "hiepndev.com",
   summary:

@@ -1,14 +1,6 @@
-function hostname(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
-}
+import { hostname, faviconUrl } from "@/lib/url";
 
 export default function LinkChip({ href, label }: { href: string; label?: string }) {
-  const domain = hostname(href);
-
   return (
     <a
       href={href}
@@ -18,13 +10,13 @@ export default function LinkChip({ href, label }: { href: string; label?: string
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`https://www.google.com/s2/favicons?domain=${domain}&sz=32`}
+        src={faviconUrl(href)}
         alt=""
         width={14}
         height={14}
         className="shrink-0 rounded-[2px]"
       />
-      {label ?? domain}
+      {label ?? hostname(href)}
       <span aria-hidden>↗</span>
     </a>
   );

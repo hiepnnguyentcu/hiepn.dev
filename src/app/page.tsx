@@ -1,13 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import Section from "@/components/Section";
+import IconLink from "@/components/IconLink";
 import { personal, experience, projects } from "@/lib/resume";
 
 const contactLinks = [
   { label: personal.email, href: `mailto:${personal.email}` },
   { label: personal.phone, href: `tel:${personal.phone.replace(/[^\d+]/g, "")}` },
-  { label: personal.linkedinLabel, href: personal.linkedin },
-  { label: personal.githubLabel, href: personal.github },
+];
+
+const profileLinks = [
+  { label: "LinkedIn", href: personal.linkedin, icon: "/icons/linkedin.png" },
+  {
+    label: "GitHub",
+    href: personal.github,
+    icon: "/icons/github.svg",
+    iconSize: 20,
+    bgClassName: "bg-[#1b1f23]",
+  },
+  { label: "LeetCode", href: personal.leetcode, icon: "/icons/leetcode.svg" },
 ];
 
 const highlights = [
@@ -58,12 +69,23 @@ export default function Home() {
                 <a
                   key={link.label}
                   href={link.href}
-                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel={link.href.startsWith("http") ? "noreferrer" : undefined}
                   className="text-muted underline decoration-border underline-offset-4 transition-colors hover:text-accent-2 hover:decoration-accent-2"
                 >
                   {link.label}
                 </a>
+              ))}
+            </div>
+
+            <div className="mt-3 flex gap-2">
+              {profileLinks.map((link) => (
+                <IconLink
+                  key={link.label}
+                  href={link.href}
+                  label={link.label}
+                  icon={link.icon}
+                  iconSize={link.iconSize}
+                  bgClassName={link.bgClassName}
+                />
               ))}
             </div>
 
