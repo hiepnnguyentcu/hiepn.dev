@@ -29,7 +29,7 @@ export default function ProjectsPage() {
                 className="grid grid-cols-1 gap-2 border-t border-border pt-8 sm:grid-cols-[100px_1fr]"
               >
                 <p className="font-mono text-xs text-muted">
-                  No. {String(projects.length - i).padStart(2, "0")}
+                  No. {String(i + 1).padStart(2, "0")}
                 </p>
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
