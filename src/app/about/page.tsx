@@ -51,12 +51,16 @@ export default function AboutPage() {
       <Section num="01" title="Certifications" command="ls -1 ~/certs">
         <div className="flex flex-wrap gap-3">
           {certifications.map((cert) => (
-            <span
-              key={cert}
-              className="rounded-sm border border-accent-2/30 bg-accent-2-soft px-3 py-1.5 font-mono text-xs text-foreground"
+            <a
+              key={cert.name}
+              href={cert.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group rounded-sm border border-accent-2/30 bg-accent-2-soft px-3 py-1.5 font-mono text-xs text-foreground transition-colors hover:border-accent-2 hover:bg-accent-2 hover:text-background"
             >
-              <span className="text-accent-2">[CERT]</span> {cert}
-            </span>
+              <span className="text-accent-2 group-hover:text-background">[CERT]</span>{" "}
+              {cert.name} ↗
+            </a>
           ))}
         </div>
       </Section>
