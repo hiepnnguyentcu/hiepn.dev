@@ -3,6 +3,7 @@ import Link from "next/link";
 import Section from "@/components/Section";
 import IconLink from "@/components/IconLink";
 import { personal, experience, projects } from "@/lib/resume";
+import { slugify } from "@/lib/slug";
 
 const contactLinks = [
   { label: personal.email, href: `mailto:${personal.email}` },
@@ -150,16 +151,19 @@ export default function Home() {
       <Section num="02" title="Selected work" command="git log --author=hiep --oneline">
         <div className="space-y-8">
           {highlights.map((item) => (
-            <div
+            <Link
               key={item.org}
-              className="grid grid-cols-1 gap-2 border-b border-border pb-8 last:border-0 last:pb-0 sm:grid-cols-[100px_1fr]"
+              href={`/experience#${slugify(item.org)}`}
+              className="group grid grid-cols-1 gap-2 border-b border-border pb-8 transition-colors last:border-0 last:pb-0 hover:border-accent-2 sm:grid-cols-[100px_1fr]"
             >
               <p className="font-mono text-xs text-muted">{item.years}</p>
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-muted">
                   {item.role}
                 </p>
-                <p className="mt-1 font-serif text-2xl text-foreground">{item.org}</p>
+                <p className="mt-1 font-serif text-2xl text-foreground transition-colors group-hover:text-accent-2">
+                  {item.org} <span aria-hidden>↗</span>
+                </p>
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/70">
                   {item.text}
                 </p>
@@ -171,7 +175,7 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
         <Link
@@ -183,9 +187,11 @@ export default function Home() {
       </Section>
 
       <Section num="03" title="Featured project" command="cat projects/jarvis.md">
-        <div>
+        <Link href={`/projects#${slugify(featuredProject.name)}`} className="group block">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h3 className="font-serif text-2xl text-foreground">{featuredProject.name}</h3>
+            <h3 className="font-serif text-2xl text-foreground transition-colors group-hover:text-accent-2">
+              {featuredProject.name} <span aria-hidden>↗</span>
+            </h3>
             <span className="shrink-0 font-mono text-xs text-muted">{featuredProject.date}</span>
           </div>
           <p className="mt-1 text-sm text-muted">{featuredProject.tagline}</p>
@@ -199,13 +205,13 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <Link
-            href="/projects"
-            className="mt-6 inline-block font-mono text-sm text-accent-2 underline underline-offset-4"
-          >
-            See all projects →
-          </Link>
-        </div>
+        </Link>
+        <Link
+          href="/projects"
+          className="mt-6 inline-block font-mono text-sm text-accent-2 underline underline-offset-4"
+        >
+          See all projects →
+        </Link>
       </Section>
     </div>
   );

@@ -3,6 +3,7 @@ import Section from "@/components/Section";
 import LinkPreviewCard from "@/components/LinkPreviewCard";
 import ArtifactGallery from "@/components/ArtifactGallery";
 import { projects, type ProjectArtifact } from "@/lib/resume";
+import { slugify } from "@/lib/slug";
 
 export const metadata: Metadata = {
   title: "Projects — Hiep Nguyen",
@@ -26,7 +27,8 @@ export default function ProjectsPage() {
             return (
               <div
                 key={project.name}
-                className="grid grid-cols-1 gap-2 border-t border-border pt-8 sm:grid-cols-[100px_1fr]"
+                id={slugify(project.name)}
+                className="grid scroll-mt-24 grid-cols-1 gap-2 border-t border-border pt-8 sm:grid-cols-[100px_1fr]"
               >
                 <p className="font-mono text-xs text-muted">
                   No. {String(i + 1).padStart(2, "0")}

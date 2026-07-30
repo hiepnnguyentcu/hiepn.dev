@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Section from "@/components/Section";
 import LinkChip from "@/components/LinkChip";
 import { experience } from "@/lib/resume";
+import { slugify } from "@/lib/slug";
 
 export const metadata: Metadata = {
   title: "Experience — Hiep Nguyen",
@@ -13,7 +14,7 @@ export default function ExperiencePage() {
       <Section num="00" title="Work history" command="git log --author=hiep --oneline">
         <div className="space-y-14">
           {experience.map((entry) => (
-            <div key={entry.org}>
+            <div key={entry.org} id={slugify(entry.org)} className="scroll-mt-24">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h2 className="font-serif text-2xl text-foreground">
                   {entry.org}
