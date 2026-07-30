@@ -9,6 +9,7 @@ const links = [
   { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
+  { href: "/resume", label: "Resume" },
 ];
 
 export default function Nav() {

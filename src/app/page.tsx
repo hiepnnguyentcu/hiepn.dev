@@ -103,6 +103,12 @@ export default function Home() {
               >
                 View projects
               </Link>
+              <Link
+                href="/resume"
+                className="rounded-sm border border-border px-5 py-2.5 font-mono text-sm text-foreground transition-colors hover:border-accent-2 hover:text-accent-2"
+              >
+                Resume
+              </Link>
             </div>
           </div>
 
