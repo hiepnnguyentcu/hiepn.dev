@@ -57,7 +57,12 @@ export const relevantCourses = [
   "Data Structures & Algorithms",
 ];
 
-export const certifications = ["AWS Certified Cloud Practitioner"];
+export const certifications = [
+  {
+    name: "AWS Certified Cloud Practitioner",
+    href: "https://www.credly.com/badges/5f6ac85e-48f7-44d4-90e7-84662358d903",
+  },
+];
 
 export const skills = [
   {
