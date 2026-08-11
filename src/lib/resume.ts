@@ -257,6 +257,49 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "RaftVec",
+    tagline: "Raft-Replicated Distributed Vector Database",
+    date: "July 2026 – Current",
+    tags: ["Rust", "Tokio", "Raft", "gRPC"],
+    link: { label: "GitHub", href: "https://github.com/hiepnnguyentcu/raftvec" },
+    bullets: [
+      "Engineering a distributed vector database in Rust (Tokio, tonic/gRPC, openraft) with independently Raft-replicated shards, guaranteeing zero lost writes and linearizable reads under node failure",
+      "Instrumented a load-testing harness and Prometheus/Grafana observability stack tracking query latency, replication lag, and election counts to measure system behavior under failure",
+    ],
+    artifacts: [
+      {
+        type: "image",
+        src: "/projects/raftvec/architecture.svg",
+        alt: "RaftVec system architecture diagram showing the aggregator fanning out to independently Raft-replicated shards",
+        caption: "System architecture — aggregator fan-out to independently Raft-replicated shards",
+      },
+      {
+        type: "image",
+        src: "/projects/raftvec/write-path.svg",
+        alt: "RaftVec write path sequence diagram showing a quorum-committed insert",
+        caption: "Write path — quorum-committed insert across a shard's Raft group",
+      },
+      {
+        type: "image",
+        src: "/projects/raftvec/read-path.svg",
+        alt: "RaftVec read path sequence diagram showing parallel fan-out search with top-k merge",
+        caption: "Read path — parallel fan-out search with exact top-k merge",
+      },
+      {
+        type: "image",
+        src: "/projects/raftvec/chaos-timeline.png",
+        alt: "Chaos test chart showing query latency and leader elections while a shard leader is killed mid-load-test",
+        caption: "Chaos test — 18,001/18,001 requests succeeded through a live leader kill",
+      },
+      {
+        type: "image",
+        src: "/projects/raftvec/grafana-dashboard.png",
+        alt: "Grafana dashboard showing RaftVec query latency, leader elections, replication lag, and vectors per replica",
+        caption: "Grafana dashboard — query latency, leader elections, replication lag, and shard load",
+      },
+    ],
+  },
+  {
     name: "Jarvis",
     tagline: "Wearable AI Memory for Meta Ray-Ban Glasses",
     date: "April 2026 – July 2026",

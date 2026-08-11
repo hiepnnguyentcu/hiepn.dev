@@ -66,3 +66,12 @@ body {
   min-width: 0.75rem;
   transform: translateY(-0.3em);
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

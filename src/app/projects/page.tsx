@@ -33,7 +33,7 @@ export default function ProjectsPage() {
                 <p className="font-mono text-xs text-muted">
                   No. {String(i + 1).padStart(2, "0")}
                 </p>
-                <div>
+                <div className="min-w-0">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <h2 className="font-serif text-2xl text-foreground">{project.name}</h2>
                     <span className="shrink-0 font-mono text-xs text-muted">{project.date}</span>
